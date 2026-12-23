@@ -27,17 +27,17 @@ const fontMono = JetBrains_Mono({
 });
 
 const OPENING =
-  "A manifesto for an AI-native school built for places where school still does not reach.";
+  "My goal for Akilli is to bring personalized learning to phones and tablets in Benin, in the languages students speak, even offline.";
 
 const faviconSvg = encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#000"/></svg>'
 );
 
 export const metadata: Metadata = {
-  title: "AI-Native University - Josué Godeme",
+  title: "Akilli | An AI-native university by Josué",
   description: OPENING,
   openGraph: {
-    title: "AI-Native University - Josué Godeme",
+    title: "Akilli | An AI-native university by Josué",
     description: OPENING,
     type: "article",
   },

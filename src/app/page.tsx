@@ -1,29 +1,11 @@
 import "./manifesto.css";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ColorModeControl } from "@/components/color-mode-control";
 
-export default function Home() {
+export default function Vision() {
   return (
     <div className="manifesto__shell">
-      <header className="manifesto__top" aria-label="Site navigation">
-        <Link className="manifesto__mark" href="/" aria-label="Akilli home">
-          <span />
-          <span />
-        </Link>
-        <nav className="manifesto__nav" aria-label="Page sections">
-          <a href="#kicker-from">Context</a>
-          <a href="#kicker-building">Build</a>
-          <a href="#kicker-now">Pillars</a>
-          <a href="#kicker-why">Why me</a>
-          <a href="#kicker-vision">Vision</a>
-        </nav>
-        <span className="manifesto__menu" aria-hidden="true">
-          <span />
-          <span />
-        </span>
-      </header>
       <aside className="manifesto__rail" aria-hidden="true">
         Akilli
       </aside>
@@ -34,17 +16,33 @@ export default function Home() {
             <span>AI-native university.</span>
           </h1>
 
-          <p className="manifesto__dateline">
-            Hanover, NH · April 2026 · Josué Godeme
-          </p>
-
           <p className="manifesto__lead">
-            Sub-Saharan Africa is short millions of teachers. Too many students
-            still have no real access to education—not a weak school, but none. I
-            believe in education. I have seen what it does when it reaches the
-            right person at the right time. I am building an AI-native university
-            because talent is everywhere and the teachers, the classrooms, and
-            the infrastructure are not.
+            I keep asking myself this. If we were designing the education
+            system in Benin from scratch today, knowing that{" "}
+            <mark>every student could have a personal tutor</mark>, what
+            would we do differently?
+          </p>
+          <p className="manifesto__lead">
+            Would we still put kids in the same class just because they’re
+            the same age? And even if we did, why would we expect them to
+            learn at the same pace?
+          </p>
+          <p className="manifesto__lead">
+            How would a teacher spend her time if every student in her
+            class could get one-on-one help whenever they needed it?
+          </p>
+          <p className="manifesto__lead">
+            For that matter, does a university need a physical campus?
+          </p>
+          <p className="manifesto__lead">
+            I grew up in Benin. Education took me to Dartmouth and then to
+            Tsinghua. <strong>Why should a kid back home have to leave
+            Benin to get the kind of education I’ve had?</strong>
+          </p>
+          <p className="manifesto__lead">
+            <mark>With Akilli, I want to make personalized education available
+            to an entire country, from primary school through university.</mark>{" "}
+            I’m starting in Benin. I want to take it across West Africa.
           </p>
         </div>
 
@@ -63,26 +61,53 @@ export default function Home() {
 
         <section className="manifesto__section" aria-labelledby="kicker-from">
           <h2 id="kicker-from" className="manifesto__kicker">
-            Let me give you a little context.
+            The problem
           </h2>
           <p>
-            Personalized education is a loaded idea in the United States. I am
-            not trying to win that argument. The place I am building for is
-            different: Benin, West Africa, and much of Sub-Saharan Africa, where
-            a student is often not choosing between a human teacher and an AI
-            tutor. Many are choosing between some access and no access at all.
+            Personalized education is a loaded idea in the United States.
+            I’m not trying to win that argument. I’m thinking about a kid
+            back home in Benin who wants to study something nobody nearby
+            teaches.
           </p>
           <p>
-            In the context I care about, the work is more basic than that. It is
-            access. It is teacher training. It is infrastructure. It is giving
-            an existing classroom, a learning center, or a small kiosk a tutor
-            that can sit on a cheap device and work even when the internet does
-            not.
+            For that student, the choice is often between{" "}
+            <mark>some access and no access at all.</mark>
           </p>
           <p>
-            Many children are already learning with too little support. I want to
-            know whether AI can actually help a real student learn—not whether
-            it sounds fashionable.
+            I ranked first among about 80,000 students on the baccalauréat
+            in Benin. Every one of us who sat for that exam had already
+            made it to the end of secondary school.
+          </p>
+          <p>
+            In its 2024 report, UNICEF estimated that{" "}
+            <a href="https://www.unicef.org/benin/media/3711/file/Rapport%20Annuel%202024_UNICEF%20Benin.pdf.pdf#page=3">
+              <mark>1.9 million children in Benin were out of school</mark>
+            </a>.
+          </p>
+          <p>
+            Even getting to the end of primary school doesn’t guarantee
+            you can read. Using data from before the pandemic, the World
+            Bank estimated that{" "}
+            <a href="https://documents1.worldbank.org/curated/en/099062524153013290/pdf/P179209-a499da24-e230-421f-96c1-45c9ff525a14.pdf">
+              <mark>56% of children in Benin</mark>
+            </a>{" "}
+            were below the minimum reading level for the end of primary
+            school. That estimate includes children out of school.
+          </p>
+          <p>
+            Africa has the youngest population in the world. About{" "}
+            <a href="https://ecosoc.un.org/sites/default/files/2024-04/Africa-regional-Session-EYF2024.pdf">
+              <mark>6 in 10 people are under 25</mark>
+            </a>. UNESCO estimates that sub-Saharan Africa needs{" "}
+            <a href="https://www.unesco.org/sdg4education2030/en/articles/global-report-teachers-what-you-need-know">
+              <mark>15 million new teachers by 2030</mark>
+            </a>{" "}
+            to reach every child in primary and secondary school.
+          </p>
+          <p>
+            We need more schools and we need to train more teachers.
+            I also think we have a chance to rethink what happens inside
+            those schools as we build them.
           </p>
         </section>
 
@@ -91,82 +116,98 @@ export default function Home() {
           aria-labelledby="kicker-building"
         >
           <h2 id="kicker-building" className="manifesto__kicker">
-            What I’m building
+            Personalized learning
           </h2>
           <p>
-            An <strong>AI-native university</strong>—but the first version is not
-            a university in the traditional sense. It starts smaller: students
-            around sixth to ninth grade, where weak foundations in math, reading,
-            science, and language start to compound.
+            I’m starting with Benin’s curriculum for grades six through
+            nine. One of the first things I’d change is how we decide
+            when a student is ready to move on.
           </p>
           <p>
-            A student speaks. The tutor listens. It explains, asks questions,
-            gives practice, and adapts—through voice, powered by edge AI on cheap
-            hardware. The first prototype can start in English because that is
-            the fastest way to test the tutoring experience and the offline
-            setup. But English is not the destination. Once the core works, it
-            has to move toward local languages. A student should learn in the
-            language she thinks in, not the language the internet happens to
-            support.
+            Say I get 12 out of 20 on a math exam. I pass. What happens
+            to the eight points I missed? If I lost them because I never
+            quite understood fractions, I’m going to have a hard time
+            with algebra next year.
           </p>
           <p>
-            Where teachers and classrooms already exist, they stay central. Where
-            they are absent, the tutor augments access—filling a gap that no
-            hiring spree can close overnight.
+            I’d want Akilli to work through those mistakes with me, give
+            me time to practice and check a few weeks later that I can
+            still do it on my own. In the meantime, if I’m good at
+            geometry, let me keep going.
+          </p>
+          <p>
+            Now give a teacher that information for every student in her
+            class. She can spend the morning working on fractions with the
+            kids who need her while the others work through different parts
+            of the curriculum. <mark>The whole class can learn together
+            without having to move at the same pace.</mark>
           </p>
         </section>
 
         <section className="manifesto__section" aria-labelledby="kicker-now">
           <h2 id="kicker-now" className="manifesto__kicker">
-            What has to be true
+            Voice and edge AI
           </h2>
-          <ol className="manifesto__list">
-            <li>
-              <strong>Language.</strong> Any product can start in English, but it
-              cannot stop there. If the student thinks in Fon, Yoruba, Mina,
-              Dendi, Bariba, or French mixed with a local language, it is
-              crucial that local languages are integrated into this.
-            </li>
-            <li>
-              <strong>Voice.</strong> Many students will not learn by typing into
-              a laptop. They speak, listen, ask again, and deserve to be
-              understood. That means voice interfaces powered by edge AI—fast
-              enough to feel like conversation, not a demo.
-            </li>
-            <li>
-              <strong>Knowledge representation.</strong> A clear picture of what
-              the student understands, where they are stuck, and what a teacher,
-              parent, or mentor should do next. That is what turns a chatbot into
-              a learning system.
-            </li>
-            <li>
-              <strong>Offline.</strong> No perfect Wi‑Fi. No always-on cloud. The
-              tutor has to run on cheap hardware in a classroom, a kiosk, or a
-              village with intermittent connectivity—because that is where the
-              students are.
-            </li>
-          </ol>
+          <p>
+            I grew up speaking Adja and French. I want a student to be
+            able to read a problem in French and explain out loud in Adja
+            how she got her answer. She might switch between the two
+            halfway through a sentence.
+          </p>
+          <p>
+            I’d love to have Khan Academy videos in Adja. But even if I
+            translated every video and put them all on a phone, I’d still
+            have to fit the lessons to Benin’s curriculum. And when a
+            student asks a question in Adja, what happens next?
+          </p>
+          <p>
+            This is why I’m interested in <mark>edge AI</mark>. I want the
+            models that listen to her, work through the problem with her
+            and respond by voice to run on the phone or tablet she already
+            has access to. Even with the internet off, she should be able
+            to ask another question and pick up where she left off tomorrow.
+          </p>
         </section>
 
         <section className="manifesto__section" aria-labelledby="kicker-why">
           <h2 id="kicker-why" className="manifesto__kicker">
-            Why me
+            Why me?
           </h2>
           <p>
-            I grew up in Benin. I study at Dartmouth. I am going to Tsinghua
-            next. Education has carried me across countries, languages, and
-            institutions. I ranked first among about 80,000 students on my
-            country’s national exam, and every major room I have entered since
-            then has been opened by a scholarship. That shaped how I see
-            education. <strong>Talent is everywhere. Access is not.</strong>
+            I believe in education. It made me who I am. A lot of people
+            invested in mine and I feel like I need to give back.
           </p>
           <p>
-            I have also already started on one of the hardest parts: voice
-            systems for low-resource languages with many speakers and very little
-            data online. Now the work is operational. How do you get this out of
-            the lab and into the hands of students, teachers, and communities on
-            the ground?
+            I studied computer science at Dartmouth. I’ve been doing
+            research on translation between French and Adja, my mother
+            tongue. I’ve also been looking at how much of a math tutor
+            I can get to run on an inexpensive phone.
           </p>
+          <p>
+            I’m in Beijing now as a Schwarzman Scholar at Tsinghua.
+            I’m learning about how schools here in China approach
+            personalized learning. I want to understand what teachers
+            actually do differently in class and what would make sense
+            to bring back to Benin.
+          </p>
+          <ul
+            className="manifesto__schools"
+            style={{ borderBlock: "none" }}
+            aria-label="Education and scholarships"
+          >
+            <li>
+              <Image src="/dartmouth-2.png" alt="" width={48} height={48} />
+              <div><strong>Dartmouth College</strong>Computer Science, 2026</div>
+            </li>
+            <li>
+              <Image src="/schwarzman.png" alt="" width={48} height={48} />
+              <div><strong>Schwarzman Scholar</strong>Tsinghua University</div>
+            </li>
+            <li>
+              <Image src="/rhodes.png" alt="" width={48} height={48} />
+              <div><strong>Rhodes Scholar-Elect</strong>Oxford, 2027 · West Africa</div>
+            </li>
+          </ul>
         </section>
 
         <section
@@ -174,16 +215,24 @@ export default function Home() {
           aria-labelledby="kicker-vision"
         >
           <h2 id="kicker-vision" className="manifesto__kicker">
-            The vision
+            Infrastructure for education
           </h2>
           <p>
-            The end goal is <strong>autonomous learning spaces</strong>—places
-            where students learn at their own pace, with high standards and real
-            support, not lectures. Alpha School showed what is possible when you
-            give kids that kind of room to move. I am not copying Austin into
-            Cotonou. I am adapting the idea for Sub-Saharan Africa: voice-first
-            tutors running on edge AI, on cheap devices, inside communities that
-            already exist.
+            I want a teacher to be able to run her class with Akilli.
+            I also want a community that has no school to be able to
+            start one.
+          </p>
+          <p>
+            Imagine a town with a room, a few shared tablets and people
+            willing to teach. What would it take for them to offer the
+            same quality of education as the best school in Cotonou?
+          </p>
+          <p>
+            They’d need a full curriculum in the languages their students
+            speak. They’d need a way to train local teachers, bring in
+            specialists from elsewhere and assess what students can do.
+            And the work those students put in would have to count when
+            they apply to a university or for a job.
           </p>
           <figure className="manifesto__hero manifesto__hero--inline">
             <div className="manifesto__heroFrame">
@@ -197,31 +246,43 @@ export default function Home() {
             </div>
           </figure>
           <p>
-            Sometimes on a student’s own device. Sometimes inside a cheap
-            learning kiosk. Sometimes inside an existing classroom. The point is
-            the same: autonomous spaces that bring the best education we can
-            build to people who were never supposed to have access to it.
+            That’s what I mean by <mark>infrastructure for education.</mark>{" "}
+            If a group of teachers in Benin spends years figuring out how
+            to teach math exceptionally well, I want every school in the
+            country to be able to use their work, in its own language,
+            even offline.
+          </p>
+          <p>
+            And I want to go all the way through university. I studied
+            computer science at Dartmouth. If all I’d had were recordings
+            of the lectures, who would I have gone to when I got
+            stuck? Who would I have built things with?
+          </p>
+          <p>
+            I picture students in towns across West Africa working on
+            projects together, meeting regularly with professors and
+            getting their work reviewed by people who practice what
+            they teach. They’d belong to the same university even if
+            they’d never set foot on the same campus.
           </p>
         </section>
 
         <p className="manifesto__pullquote">
-          I believe in education. Sub-Saharan Africa is short millions of
-          teachers. That is the work.
+          I want Benin to be the first country in the world where every
+          child gets a personalized education.
         </p>
 
-        <p className="manifesto__close">
-          There are many ways this can fail. I do not know yet what the
-          sustainable business model is. I do not want to pretend that part is
-          solved. But I am willing to take that risk and figure it out in the
-          open. If you are a teacher, a builder, or someone who cares about
-          education in Africa, I would like to hear from you.
+        <p className="manifesto__close" id="contact">
+          If you’re teaching in Benin, I’d love to hear from you. If
+          every student in your class had a personal tutor,
+          what would you do differently on Monday morning?
         </p>
 
         <p className="manifesto__signoff">- Josué</p>
 
         <p className="manifesto__contact">
           <a href="mailto:josue.f.godeme.26@dartmouth.edu">
-            josue.f.godeme.26@dartmouth.edu
+            Email Josué
           </a>
         </p>
       </article>

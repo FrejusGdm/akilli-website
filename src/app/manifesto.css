@@ -1,9 +1,10 @@
 /* Sesame-inspired editorial page: spare, numbered, human. */
 :root {
-  --m-bg: #f6f6f3;
+  --m-bg: #faf9f4;
+  --highlight: #ffeb9b;
   --m-ink: #111111;
-  --m-muted: rgba(17, 17, 17, 0.58);
-  --m-soft: rgba(17, 17, 17, 0.34);
+  --m-muted: rgba(17, 17, 17, 0.69);
+  --m-soft: rgba(17, 17, 17, 0.61);
   --m-rule: rgba(17, 17, 17, 0.13);
   --m-panel: #ffffff;
   --m-accent: #6f7f62;
@@ -50,109 +51,77 @@ body {
   }
 }
 
-.manifesto__top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.manifesto a {
+  text-decoration: underline;
+  text-decoration-color: var(--m-accent);
+  text-underline-offset: 0.2em;
+}
+
+.manifesto a:hover {
+  color: var(--m-ink);
+}
+
+.manifesto mark {
+  color: var(--m-ink);
+  background: linear-gradient(-1deg, transparent 8%, var(--highlight) 9% 83%, transparent 85%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  font-weight: 600;
+}
+
+.manifesto a:has(mark) {
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+}
+
+.manifesto a:hover mark {
+  background: var(--highlight);
+}
+
+.manifesto__schools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  min-height: 2.5rem;
-  margin-bottom: 3.25rem;
-  padding: 0.2rem 0;
-  background: color-mix(in srgb, var(--m-bg) 86%, transparent);
-  backdrop-filter: blur(14px);
-}
-
-@media (min-width: 900px) {
-  .manifesto__top {
-    grid-column: 1 / -1;
-    margin-bottom: 4rem;
-  }
-}
-
-.manifesto__mark {
-  position: relative;
-  display: inline-flex;
-  width: 1.45rem;
-  height: 1.45rem;
-  color: var(--m-ink);
-  text-decoration: none;
-}
-
-.manifesto__mark span {
-  position: absolute;
-  display: block;
-  width: 0.56rem;
-  height: 1rem;
-  border-radius: 999px 999px 0 999px;
-  background: currentColor;
-  transform: rotate(-18deg);
-}
-
-.manifesto__mark span:first-child {
-  left: 0.16rem;
-  top: 0.1rem;
-}
-
-.manifesto__mark span:last-child {
-  right: 0.16rem;
-  bottom: 0.1rem;
-  transform: rotate(-18deg) scaleY(-1);
-  opacity: 0.94;
-}
-
-.manifesto__nav {
-  display: none;
-  align-items: center;
-  gap: 1.15rem;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  padding: 1.6rem 0;
+  margin: 1.8rem 0;
+  border-block: 1px solid var(--m-rule);
   font-size: 0.82rem;
-  font-weight: 500;
+  line-height: 1.55;
 }
 
-.manifesto__nav a {
-  color: var(--m-muted);
-  text-decoration: none;
-  transition: color 160ms ease;
+.manifesto__schools img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
-.manifesto__nav a:hover {
-  color: var(--m-ink);
+.manifesto__schools img[src*="dartmouth"] {
+  background: white;
+  padding: 3px;
 }
 
-@media (min-width: 720px) {
-  .manifesto__nav {
-    display: flex;
-  }
-}
-
-.manifesto__menu {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.33rem;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: 0;
-  color: var(--m-ink);
-  background: transparent;
-}
-
-.manifesto__menu span {
+.manifesto__schools strong {
   display: block;
-  width: 1.35rem;
-  height: 2px;
-  margin-left: auto;
-  border-radius: 999px;
-  background: currentColor;
+  font-size: 0.93rem;
 }
 
-@media (min-width: 720px) {
-  .manifesto__menu {
-    display: none;
+@media (max-width: 680px) {
+  .manifesto__schools {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto__schools li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .manifesto__schools img {
+    margin-bottom: 0;
   }
 }
 
@@ -183,7 +152,6 @@ body {
   line-height: 1.55;
   font-weight: 400;
   color: var(--m-muted);
-  counter-reset: section;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -197,7 +165,7 @@ body {
   margin: 0 0 1rem;
   color: var(--m-ink);
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 2.15rem;
+  font-size: clamp(1.6rem, 8.4vw, 2.15rem);
   font-weight: 550;
   font-variation-settings: "SOFT" 70, "WONK" 1, "opsz" 32;
   letter-spacing: -0.01em;
@@ -226,21 +194,6 @@ body {
     line-height: 1.06;
     margin-bottom: 1.25rem;
   }
-}
-
-.manifesto__dateline {
-  margin: 0;
-  color: var(--m-soft);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.manifesto p.manifesto__dateline {
-  margin-bottom: 1.35rem;
 }
 
 .manifesto p {
@@ -274,6 +227,10 @@ body {
   .manifesto p.manifesto__lead {
     margin-bottom: 3.25rem;
   }
+}
+
+.manifesto p.manifesto__lead:has(+ .manifesto__lead) {
+  margin-bottom: var(--m-block);
 }
 
 .manifesto__hero {
@@ -325,72 +282,25 @@ body {
   margin-bottom: var(--m-section);
   padding-top: 2.4rem;
   border-top: 1px solid var(--m-rule);
-  counter-increment: section;
-}
-
-.manifesto__section::before {
-  content: counter(section, decimal-leading-zero);
-  display: block;
-  margin: 0 0 2rem;
-  color: var(--m-soft);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1;
 }
 
 .manifesto__section p + p {
   margin-top: var(--m-block);
 }
 
-.manifesto__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: pillar;
-}
-
-.manifesto__list li {
-  position: relative;
-  margin: 0;
-  padding-left: 2rem;
-  counter-increment: pillar;
-}
-
-.manifesto__list li + li {
-  margin-top: var(--m-block);
-}
-
-.manifesto__list li::before {
-  content: counter(pillar) ".";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--m-soft);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 0.95em;
-  font-weight: 600;
-  line-height: 1.55;
-}
-
-.manifesto__list li strong {
-  color: var(--m-ink);
-  font-weight: 650;
-}
-
 .manifesto__kicker {
   margin: 0 0 1rem;
   color: var(--m-ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 1.05rem;
-  font-weight: 650;
+  font-size: 1.32rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 550;
   letter-spacing: 0;
   line-height: 1.25;
 }
 
 @media (min-width: 768px) {
   .manifesto__kicker {
-    font-size: 1.18rem;
+    font-size: 1.55rem;
   }
 }
 
@@ -536,18 +446,17 @@ body {
   color: var(--m-ink);
 }
 
-.manifesto__colorChip:focus-visible,
-.manifesto__nav a:focus-visible,
-.manifesto__mark:focus-visible {
+.manifesto__colorChip:focus-visible {
   outline: 2px solid var(--m-ink);
   outline-offset: 3px;
 }
 
 html[data-color-mode="light"] {
-  --m-bg: #f6f6f3;
+  --m-bg: #faf9f4;
+  --highlight: #ffeb9b;
   --m-ink: #111111;
-  --m-muted: rgba(17, 17, 17, 0.58);
-  --m-soft: rgba(17, 17, 17, 0.34);
+  --m-muted: rgba(17, 17, 17, 0.69);
+  --m-soft: rgba(17, 17, 17, 0.61);
   --m-rule: rgba(17, 17, 17, 0.13);
   --m-panel: #ffffff;
   --m-accent: #6f7f62;
@@ -555,9 +464,10 @@ html[data-color-mode="light"] {
 
 html[data-color-mode="dark"] {
   --m-bg: #10100f;
+  --highlight: #68521c;
   --m-ink: #f6f4ee;
   --m-muted: rgba(246, 244, 238, 0.62);
-  --m-soft: rgba(246, 244, 238, 0.38);
+  --m-soft: rgba(246, 244, 238, 0.64);
   --m-rule: rgba(246, 244, 238, 0.15);
   --m-panel: #171716;
   --m-accent: #a7b090;
@@ -569,7 +479,6 @@ html[data-color-mode="dark"] {
     color: #0a0a0a;
   }
 
-  .manifesto__top,
   .manifesto__rail,
   .manifesto__floatingControls {
     display: none;
